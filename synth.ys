@@ -1,0 +1,29 @@
+# DAY 3 - TECHNOLOGY MAPPING
+# Design: 8-bit synchronous counter
+
+# Read the Verilog design
+read_verilog rtl/counter.v
+
+# Select the top module
+hierarchy -check -top counter
+
+# Synthesize the design without technology mapping of logic gates
+synth -top counter -noabc
+
+# Map flip-flops to library cells
+dfflibmap -liberty libs/NangateOpenCellLibrary_typical.lib
+
+# Map combinational logic to library cells
+abc -liberty libs/NangateOpenCellLibrary_typical.lib
+
+# Remove unused cells and wires
+clean
+
+# Check the mapped design
+check
+
+# Display cell statistics
+stat -liberty libs/NangateOpenCellLibrary_typical.lib
+
+# Write the mapped Verilog netlist
+write_verilog -noattr synthesis/counter_mapped.v
